@@ -55,3 +55,58 @@ public class OrganizedSwingApp {
         mainFrame.setVisible(true);
         cardLayout.show(panelMain, "signup");
     }
+
+    private JPanel prepareSignupPanel() {
+        JPanel panel = new JPanel(null);
+        panel.setBackground(BG_BROWN);
+
+        JLabel lblPersonal = createTitle("PERSONAL INFORMATION", 50, 30);
+        panel.add(lblPersonal);
+
+        panel.add(createLabel("First Name:", 50, 80));
+        txtFirstName = createTextField(200, 80);
+        panel.add(txtFirstName);
+
+        panel.add(createLabel("Last Name:", 50, 120));
+        txtLastName = createTextField(200, 120);
+        panel.add(txtLastName);
+
+        panel.add(createLabel("Nationality:", 50, 160));
+        txtNationality = createTextField(200, 160);
+        panel.add(txtNationality);
+
+        JLabel lblContact = createTitle("CONTACT INFORMATION", 50, 210);
+        panel.add(lblContact);
+
+        panel.add(createLabel("Email:", 50, 250));
+        txtEmail = createTextField(200, 250);
+        panel.add(txtEmail);
+
+        panel.add(createLabel("Phone No:", 50, 290));
+        txtPhone = createTextField(200, 290);
+        panel.add(txtPhone);
+
+        JLabel lblLogin = createTitle("LOGIN INFORMATION", 50, 340);
+        panel.add(lblLogin);
+
+        panel.add(createLabel("Username:", 50, 380));
+        txtUsername = createTextField(200, 380);
+        panel.add(txtUsername);
+
+        panel.add(createLabel("Password:", 50, 420));
+        txtPassword = new JPasswordField();
+        txtPassword.setBounds(200, 420, 300, 30);
+        txtPassword.setFont(NORMAL_FONT);
+        panel.add(txtPassword);
+
+        btnCreateAccount = createFancyButton("Create Account", 200, 480);
+        btnGoToLogin = createFancyButton("Already have an account? Login", 200, 530);
+
+        btnCreateAccount.addActionListener(e -> createAccount());
+        btnGoToLogin.addActionListener(e -> cardLayout.show(panelMain, "login"));
+
+        panel.add(btnCreateAccount);
+        panel.add(btnGoToLogin);
+
+        return panel;
+    }
