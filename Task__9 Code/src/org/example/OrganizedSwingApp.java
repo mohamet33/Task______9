@@ -110,3 +110,32 @@ public class OrganizedSwingApp {
 
         return panel;
     }
+
+    private JPanel prepareLoginPanel() {
+        JPanel panel = new JPanel(null);
+        panel.setBackground(BG_BROWN);
+
+        JLabel lblLoginTitle = createTitle("USER LOGIN", 50, 50);
+        panel.add(lblLoginTitle);
+
+        panel.add(createLabel("Username:", 50, 120));
+        txtLoginUsername = createTextField(200, 120);
+        panel.add(txtLoginUsername);
+
+        panel.add(createLabel("Password:", 50, 160));
+        txtLoginPassword = new JPasswordField();
+        txtLoginPassword.setBounds(200, 160, 300, 30);
+        txtLoginPassword.setFont(NORMAL_FONT);
+        panel.add(txtLoginPassword);
+
+        btnLogin = createFancyButton("Login", 200, 210);
+        btnGoToSignup = createFancyButton("Create New Account", 200, 260);
+
+        btnLogin.addActionListener(e -> loginUser());
+        btnGoToSignup.addActionListener(e -> cardLayout.show(panelMain, "signup"));
+
+        panel.add(btnLogin);
+        panel.add(btnGoToSignup);
+
+        return panel;
+    }
