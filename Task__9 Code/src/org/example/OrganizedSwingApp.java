@@ -183,3 +183,31 @@ public class OrganizedSwingApp {
         field.setFont(NORMAL_FONT);
         return field;
     }
+
+    private JButton createFancyButton(String text, int x, int y) {
+        JButton button = new JButton(text) {
+            @Override
+            protected void paintComponent(Graphics g) {
+                Graphics2D g2 = (Graphics2D) g.create();
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                g2.setColor(getModel().isRollover() ? BUTTON_HOVER : BUTTON_NORMAL);
+                g2.fill(new RoundRectangle2D.Double(0, 0, getWidth(), getHeight(), 20, 20));
+                g2.setColor(BG_BROWN);
+                FontMetrics fm = g2.getFontMetrics();
+                int textWidth = fm.stringWidth(getText());
+                int textHeight = fm.getAscent();
+                g2.drawString(getText(), (getWidth() - textWidth) / 2, (getHeight() + textHeight / 2) / 2);
+                g2.dispose();
+            }
+
+            @Override
+            protected void paintBorder(Graphics g) {
+                // no border
+            }
+        };
+        button.setBounds(x, y, 300, 40);
+        button.setFont(new Font("Comic Sans MS", Font.BOLD, 15));
+        button.setFocusPainted(false);
+        button.setContentAreaFilled(false);
+        return button;
+    }
