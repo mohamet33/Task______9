@@ -11,3 +11,23 @@ public class OrganizedSwingApp {
     private JFrame mainFrame;
     private JPanel panelMain;
     private CardLayout cardLayout;
+
+    private final Map<String, User> users = new HashMap<>();
+    
+    private JTextField txtFirstName, txtLastName, txtNationality, txtEmail, txtPhone, txtUsername;
+    private JPasswordField txtPassword;
+    private JButton btnCreateAccount, btnGoToLogin;
+
+    private JTextField txtLoginUsername;
+    private JPasswordField txtLoginPassword;
+    private JButton btnLogin, btnGoToSignup;
+
+    private JLabel lblWelcome;
+    private JButton btnLogout;
+
+    private final Color BG_BROWN = new Color(101, 67, 33);
+    private final Color FG_LIGHT = new Color(255, 235, 205);
+    private final Color BUTTON_NORMAL = new Color(222, 184, 135);
+    private final Color BUTTON_HOVER = new Color(245, 222, 179);
+    private final Font TITLE_FONT = new Font("Comic Sans MS", Font.BOLD, 20);
+    private final Font NORMAL_FONT = new Font("Comic Sans MS", Font.PLAIN, 14);
