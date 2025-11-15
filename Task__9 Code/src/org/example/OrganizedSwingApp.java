@@ -244,3 +244,31 @@ public class OrganizedSwingApp {
 
         cardLayout.show(panelMain, "login");
     }
+
+    private void loginUser() {
+        String username = txtLoginUsername.getText().trim();
+        String password = new String(txtLoginPassword.getPassword());
+
+        if (users.containsKey(username) && users.get(username).password.equals(password)) {
+            User u = users.get(username);
+            lblWelcome.setText("Welcome, " + u.firstName + " " + u.lastName + "!");
+            cardLayout.show(panelMain, "dashboard");
+        } else {
+            JOptionPane.showMessageDialog(mainFrame, "Invalid username or password.", "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    static class User {
+        String firstName, lastName, nationality, email, phone, username, password;
+
+        public User(String firstName, String lastName, String nationality, String email, String phone, String username, String password) {
+            this.firstName = firstName;
+            this.lastName = lastName;
+            this.nationality = nationality;
+            this.email = email;
+            this.phone = phone;
+            this.username = username;
+            this.password = password;
+        }
+    }
+}
