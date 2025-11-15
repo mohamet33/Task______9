@@ -139,3 +139,47 @@ public class OrganizedSwingApp {
 
         return panel;
     }
+
+    private JPanel prepareDashboardPanel() {
+        JPanel panel = new JPanel(null);
+        panel.setBackground(BG_BROWN);
+
+        lblWelcome = new JLabel("", SwingConstants.CENTER);
+        lblWelcome.setFont(new Font("Comic Sans MS", Font.BOLD, 24));
+        lblWelcome.setForeground(FG_LIGHT);
+        lblWelcome.setBounds(50, 100, 700, 50);
+        panel.add(lblWelcome);
+
+        btnLogout = createFancyButton("Logout", 300, 200);
+        btnLogout.addActionListener(e -> {
+            txtLoginUsername.setText("");
+            txtLoginPassword.setText("");
+            cardLayout.show(panelMain, "login");
+        });
+
+        panel.add(btnLogout);
+        return panel;
+    }
+
+    private JLabel createLabel(String text, int x, int y) {
+        JLabel lbl = new JLabel(text);
+        lbl.setBounds(x, y, 150, 30);
+        lbl.setForeground(FG_LIGHT);
+        lbl.setFont(NORMAL_FONT);
+        return lbl;
+    }
+
+    private JLabel createTitle(String text, int x, int y) {
+        JLabel lbl = new JLabel(text);
+        lbl.setFont(TITLE_FONT);
+        lbl.setForeground(FG_LIGHT);
+        lbl.setBounds(x, y, 400, 30);
+        return lbl;
+    }
+
+    private JTextField createTextField(int x, int y) {
+        JTextField field = new JTextField();
+        field.setBounds(x, y, 300, 30);
+        field.setFont(NORMAL_FONT);
+        return field;
+    }
