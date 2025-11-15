@@ -211,3 +211,36 @@ public class OrganizedSwingApp {
         button.setContentAreaFilled(false);
         return button;
     }
+
+    private void createAccount() {
+        String fname = txtFirstName.getText().trim();
+        String lname = txtLastName.getText().trim();
+        String nationality = txtNationality.getText().trim();
+        String email = txtEmail.getText().trim();
+        String phone = txtPhone.getText().trim();
+        String username = txtUsername.getText().trim();
+        String password = new String(txtPassword.getPassword());
+
+        if (username.isEmpty() || password.isEmpty()) {
+            JOptionPane.showMessageDialog(mainFrame, "Username and Password required.", "Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        if (users.containsKey(username)) {
+            JOptionPane.showMessageDialog(mainFrame, "Username already exists!", "Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        users.put(username, new User(fname, lname, nationality, email, phone, username, password));
+        JOptionPane.showMessageDialog(mainFrame, "🎉 Account Created Successfully!");
+
+        txtFirstName.setText("");
+        txtLastName.setText("");
+        txtNationality.setText("");
+        txtEmail.setText("");
+        txtPhone.setText("");
+        txtUsername.setText("");
+        txtPassword.setText("");
+
+        cardLayout.show(panelMain, "login");
+    }
